@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, Phone, RotateCcw } from 'lucide-react';
 import { ACHIEVERS_YEARS, CONTACT } from '../data/axisaData';
+import { publicUrl } from '../publicUrl';
 
 interface FooterProps {
   onReplayIntro: () => void;
@@ -38,7 +39,7 @@ export function Footer({ onReplayIntro }: FooterProps) {
           <div className="lg:col-span-4">
             <Link to="/" aria-label="Axisa Academy — Home" className="inline-block">
               <img
-                src="/assets/axisa-logo.png"
+                src={publicUrl('assets/axisa-logo.png')}
                 alt="Axisa Academy"
                 width={1436}
                 height={312}

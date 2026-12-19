@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { PageHero, Reveal } from '../components/MotionPrimitives';
 import { ThreePInteractive } from '../components/ThreePInteractive';
 import { fetchPageContent, RichContent, stripLeadingH1 } from '../components/RichContent';
+import { publicUrl } from '../publicUrl';
 
 export function ThreePPage() {
   const [fullHtml, setFullHtml] = useState<string>('');
@@ -69,7 +70,7 @@ export function ThreePPage() {
           <Reveal delay={0.1} className="lg:col-span-6">
             <div className="rounded-3xl border border-hairline bg-[#f4f7fb] p-8 sm:p-10">
               <img
-                src="/assets/slide_3pls.svg"
+                src={publicUrl('assets/slide_3pls.svg')}
                 alt="Original Axisa 3P Learning System illustration: Perceive, Practice, Perform with Daily Home Work"
                 className="mx-auto h-auto w-full max-w-md object-contain"
               />

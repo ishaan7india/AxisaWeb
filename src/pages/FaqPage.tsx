@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { publicUrl } from '../publicUrl';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Plus, Search } from 'lucide-react';
 import { CONTACT } from '../data/axisaData';
@@ -14,7 +15,7 @@ export function FaqPage() {
   const [query, setQuery] = useState('');
 
   useEffect(() => {
-    fetch('/content/faq-data.json')
+    fetch(publicUrl('content/faq-data.json'))
       .then((r) => r.json())
       .then((d: FaqItem[]) => setItems(d))
       .catch(() => {});

@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, Moon, Phone, Sun, X, ArrowUpRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CONTACT } from '../data/axisaData';
+import { publicUrl } from '../publicUrl';
 import { useTheme } from './ThemeContext';
 
 interface NavGroup {
@@ -131,7 +132,7 @@ export function Navbar() {
             aria-label="Axisa Academy — Home"
           >
             <img
-              src="/assets/axisa-logo.png"
+              src={publicUrl('assets/axisa-logo.png')}
               alt="Axisa Academy"
               width={1436}
               height={312}

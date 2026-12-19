@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { publicUrl } from '../publicUrl';
 
 interface IntroSequenceProps {
   onComplete: () => void;
@@ -45,7 +46,7 @@ export function IntroSequence({ onComplete, exiting, variant = 'full' }: IntroSe
         <div className="relative flex flex-col items-center justify-center px-6">
           <div className="axisa-logo-sheen axisa-intro-quick-logo w-[min(64vw,19rem)]">
             <img
-              src="/assets/axisa-logo.png"
+              src={publicUrl('assets/axisa-logo.png')}
               alt=""
               width={1436}
               height={312}
@@ -139,7 +140,7 @@ export function IntroSequence({ onComplete, exiting, variant = 'full' }: IntroSe
           {/* Supplied PNG logo — exact proportions preserved */}
           <div className="axisa-logo-sheen w-[min(86vw,38rem)] drop-shadow-[0_0_40px_rgba(93,172,239,0.22)]">
             <img
-              src="/assets/axisa-logo.png"
+              src={publicUrl('assets/axisa-logo.png')}
               alt="Axisa Academy"
               width={1436}
               height={312}

@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { PageHero } from '../components/MotionPrimitives';
 import { fetchPageContent, RichContent, stripLeadingH1, type PagePayload } from '../components/RichContent';
+import { publicUrl } from '../publicUrl';
 
 interface ManifestItem {
   slug: string;
@@ -142,7 +143,7 @@ export function ContentPage({ explicitSlug, backTo, backLabel }: ContentPageProp
 
       if (data) {
         try {
-          const mRes = await fetch('/content/manifest.json');
+          const mRes = await fetch(publicUrl('content/manifest.json'));
           if (mRes.ok) {
             const manifest = (await mRes.json()) as ManifestItem[];
             const sameGroup = manifest.filter((m) => m.category === data.category);

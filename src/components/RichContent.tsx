@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { publicUrl } from '../publicUrl';
 
 interface RichContentProps {
   html: string;
@@ -41,8 +42,8 @@ export function RichContent({ html, hasMath = false, className = '' }: RichConte
         href.startsWith('https://') ||
         href.startsWith('mailto:') ||
         href.startsWith('tel:') ||
-        href.startsWith('/assets/') ||
-        href.startsWith('/vendor/') ||
+        href.startsWith(publicUrl('assets/')) ||
+        href.startsWith(publicUrl('vendor/')) ||
         anchor.hasAttribute('download') ||
         anchor.getAttribute('target') === '_blank'
       ) {
@@ -145,7 +146,7 @@ export function RichContent({ html, hasMath = false, className = '' }: RichConte
 
     const script = document.createElement('script');
     script.id = 'axisa-mathjax';
-    script.src = '/vendor/mathjax/tex-mml-chtml.js';
+    script.src = publicUrl('vendor/mathjax/tex-mml-chtml.js');
     script.async = true;
     script.onload = typeset;
     document.head.appendChild(script);
@@ -159,7 +160,11 @@ export function RichContent({ html, hasMath = false, className = '' }: RichConte
     <div
       ref={ref}
       className={`axisa-prose ${className}`}
-      dangerouslySetInnerHTML={{ __html: html }}
+      dangerouslySetInnerHTML={{
+        __html: html.replace(/((?:src|href)=["'])\/(assets|vendor)\//g, (_match, prefix: string, directory: string) =>
+          `${prefix}${publicUrl(directory)}/`,
+        ),
+      }}
     />
   );
 }
@@ -186,7 +191,7 @@ export interface PagePayload {
 
 export async function fetchPageContent(slug: string): Promise<PagePayload | null> {
   try {
-    const res = await fetch(`/content/pages/${slug}.json`);
+    const res = await fetch(publicUrl(`content/pages/${slug}.json`));
     if (!res.ok) return null;
     return (await res.json()) as PagePayload;
   } catch {

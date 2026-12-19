@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Award, Star, X } from 'lucide-react';
 import { RESULTS_HIGHLIGHTS } from '../data/axisaData';
 import { AnimatedCounter, PageHero, Reveal } from '../components/MotionPrimitives';
+import { publicUrl } from '../publicUrl';
 
 interface AchieverYearData {
   slug: string;
@@ -44,11 +45,11 @@ export function AchieversPage() {
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
 
   useEffect(() => {
-    fetch('/content/achievers-data.json')
+    fetch(publicUrl('content/achievers-data.json'))
       .then((r) => r.json())
       .then((d) => setData(d))
       .catch(() => {});
-    fetch('/content/reviews-data.json')
+    fetch(publicUrl('content/reviews-data.json'))
       .then((r) => r.json())
       .then((r) => setReviews(r))
       .catch(() => {});
@@ -151,7 +152,7 @@ export function AchieversPage() {
                   >
                     <div className="overflow-hidden rounded-xl bg-white">
                       <img
-                        src={img.src}
+                        src={publicUrl(img.src)}
                         alt={img.alt || `Axisa Academy achiever scorecard ${activeKey}`}
                         loading="lazy"
                         decoding="async"
@@ -199,7 +200,7 @@ export function AchieversPage() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              src={lightbox.src}
+              src={publicUrl(lightbox.src)}
               alt={lightbox.alt || 'Axisa Academy achiever scorecard'}
               onClick={(e) => e.stopPropagation()}
               className="max-h-[85vh] max-w-full rounded-2xl border border-hairline-strong bg-obsidian object-contain shadow-2xl"
@@ -235,7 +236,7 @@ export function AchieversPage() {
                 <div className="flex items-center gap-3.5">
                   {rev.avatar ? (
                     <img
-                      src={rev.avatar}
+                      src={publicUrl(rev.avatar)}
                       alt=""
                       loading="lazy"
                       referrerPolicy="no-referrer"

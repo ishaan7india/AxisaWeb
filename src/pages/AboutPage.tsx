@@ -4,6 +4,7 @@ import { ArrowRight, ExternalLink } from 'lucide-react';
 import { FOUNDER, KEY_STATS, PILLARS } from '../data/axisaData';
 import { PageHero, Reveal } from '../components/MotionPrimitives';
 import { fetchPageContent, RichContent, stripLeadingH1 } from '../components/RichContent';
+import { publicUrl } from '../publicUrl';
 
 export function AboutPage() {
   const [aboutHtml, setAboutHtml] = useState<string>('');
@@ -93,7 +94,7 @@ export function AboutPage() {
               </span>
               <div className="my-14 flex justify-center">
                 <img
-                  src="/assets/axisa-logo.png"
+                  src={publicUrl('assets/axisa-logo.png')}
                   alt="Axisa Academy official logo on dark background"
                   width={1436}
                   height={312}
@@ -111,7 +112,7 @@ export function AboutPage() {
               </span>
               <div className="my-14 flex justify-center">
                 <img
-                  src="/assets/axisa-logo.png"
+                  src={publicUrl('assets/axisa-logo.png')}
                   alt="Axisa Academy official original logo on light background"
                   width={1436}
                   height={312}

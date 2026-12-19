@@ -18,6 +18,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { PageHero } from '../components/MotionPrimitives';
+import { publicUrl } from '../publicUrl';
 
 interface QuizOption {
   key: 'A' | 'B' | 'C' | 'D';
@@ -159,7 +160,7 @@ export function QuizPage() {
   // Load quiz bank silently (never display pool size to user)
   useEffect(() => {
     let cancelled = false;
-    fetch('/content/quiz-bank.json')
+    fetch(publicUrl('content/quiz-bank.json'))
       .then((r) => {
         if (!r.ok) throw new Error('Failed to load');
         return r.json();

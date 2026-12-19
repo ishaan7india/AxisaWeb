@@ -225,8 +225,8 @@ html.light .axisa-logo-light {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  -webkit-mask-image: url("/assets/axisa-logo.png");
-  mask-image: url("/assets/axisa-logo.png");
+  -webkit-mask-image: url("/AxisaWeb/assets/axisa-logo.png");
+  mask-image: url("/AxisaWeb/assets/axisa-logo.png");
   -webkit-mask-size: contain;
   mask-size: contain;
   -webkit-mask-repeat: no-repeat;

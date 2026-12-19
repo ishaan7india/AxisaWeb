@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { publicUrl } from '../publicUrl';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Clock } from 'lucide-react';
 import { PageHero, Reveal } from '../components/MotionPrimitives';
@@ -17,7 +18,7 @@ export function BlogPage() {
   const [articles, setArticles] = useState<ArticleMeta[]>([]);
 
   useEffect(() => {
-    fetch('/content/manifest.json')
+    fetch(publicUrl('content/manifest.json'))
       .then((r) => r.json())
       .then((all: ArticleMeta[]) => {
         setArticles(all.filter((a) => a.category === 'blog'));

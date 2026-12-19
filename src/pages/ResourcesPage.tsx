@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, CheckCircle2, FileText, Search } from 'lucide-react';
 import { PageHero } from '../components/MotionPrimitives';
+import { publicUrl } from '../publicUrl';
 
 interface ManifestItem {
   slug: string;
@@ -55,7 +56,7 @@ export function ResourcesPage() {
   }, []);
 
   useEffect(() => {
-    fetch('/content/manifest.json')
+    fetch(publicUrl('content/manifest.json'))
       .then((r) => r.json())
       .then((all: ManifestItem[]) => {
         setItems(
