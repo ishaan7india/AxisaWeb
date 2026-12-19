@@ -1,0 +1,894 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   AXISA ACADEMY — DUAL THEME DESIGN SYSTEM (Obsidian Dark × Alabaster Light)
+   Brand Navy (#304769) × Amber Gold (#FFA600) × Precision Sky (#5DACEF)
+   ========================================================================== */
+
+@theme {
+  --color-obsidian: var(--axisa-bg);
+  --color-stage: var(--axisa-stage);
+  --color-surface: var(--axisa-surface);
+  --color-surface-elevated: var(--axisa-surface-2);
+  --color-surface-soft: var(--axisa-surface-soft);
+
+  /* Original AXISA brand palette */
+  --color-axisa-navy: #304769;
+  --color-axisa-navy-light: #41608e;
+  --color-axisa-amber: var(--axisa-amber);
+  --color-axisa-amber-bright: var(--axisa-amber-bright);
+  --color-axisa-orange: #f57c00;
+  --color-axisa-sky: var(--axisa-sky);
+  --color-axisa-lime: var(--axisa-lime);
+
+  /* High-contrast semantic neutrals */
+  --color-ink: var(--axisa-ink);
+  --color-ink-secondary: var(--axisa-ink-2);
+  --color-ink-muted: var(--axisa-ink-3);
+  --color-hairline: var(--axisa-border);
+  --color-hairline-strong: var(--axisa-border-strong);
+
+  /* Typography */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* DARK THEME (Default Cinematic Obsidian Slate) */
+:root {
+  color-scheme: dark;
+  --axisa-bg: #06090f;
+  --axisa-stage: #05080d;
+  --axisa-surface: #0b111c;
+  --axisa-surface-2: #101929;
+  --axisa-surface-soft: #152136;
+  --axisa-navy: #304769;
+  --axisa-amber: #ffa600;
+  --axisa-amber-bright: #ffbe42;
+  --axisa-sky: #5dacef;
+  --axisa-lime: #a2d01a;
+  --axisa-ink: #f4f7fb;
+  --axisa-ink-2: #b4c2d4;
+  --axisa-ink-3: #7f91a8;
+  --axisa-border: rgba(244, 247, 251, 0.09);
+  --axisa-border-strong: rgba(244, 247, 251, 0.16);
+  --axisa-grid-line: rgba(93, 172, 239, 0.045);
+  --axisa-grid-fine: rgba(244, 247, 251, 0.035);
+  --axisa-axis-line: rgba(244, 247, 251, 0.1);
+  --axisa-nav-scrolled: rgba(6, 9, 15, 0.94);
+  --axisa-intro-bg:
+    radial-gradient(ellipse 68% 54% at 50% 46%, rgba(48, 71, 105, 0.36) 0%, rgba(6, 9, 15, 0) 72%),
+    radial-gradient(circle at 50% 50%, rgba(255, 166, 0, 0.08) 0%, transparent 45%),
+    #05080d;
+  --axisa-btn-primary-ink: #06090f;
+  --axisa-btn-sec-bg: rgba(16, 25, 41, 0.58);
+  --axisa-btn-sec-hover: rgba(48, 71, 105, 0.38);
+  --axisa-table-head-bg: rgba(16, 25, 41, 0.9);
+  --axisa-table-wrap-bg: rgba(6, 9, 15, 0.65);
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-depart: cubic-bezier(0.7, 0, 0.84, 0);
+}
+
+/* LIGHT THEME (Editorial Alabaster × Brand Navy #304769) */
+html.light {
+  color-scheme: light;
+  --axisa-bg: #f6f8fc;
+  --axisa-stage: #edf2f8;
+  --axisa-surface: #ffffff;
+  --axisa-surface-2: #f1f5fb;
+  --axisa-surface-soft: #e5ecf5;
+  --axisa-amber: #d97706;
+  --axisa-amber-bright: #b45309;
+  --axisa-sky: #1d6fb8;
+  --axisa-lime: #4d7c0f;
+  --axisa-ink: #162338;
+  --axisa-ink-2: #3b4f69;
+  --axisa-ink-3: #5d7088;
+  --axisa-border: rgba(22, 35, 56, 0.1);
+  --axisa-border-strong: rgba(22, 35, 56, 0.18);
+  --axisa-grid-line: rgba(48, 71, 105, 0.065);
+  --axisa-grid-fine: rgba(48, 71, 105, 0.045);
+  --axisa-axis-line: rgba(48, 71, 105, 0.18);
+  --axisa-nav-scrolled: rgba(246, 248, 252, 0.95);
+  --axisa-intro-bg:
+    radial-gradient(ellipse 68% 54% at 50% 46%, rgba(93, 172, 239, 0.16) 0%, rgba(246, 248, 252, 0) 72%),
+    radial-gradient(circle at 50% 50%, rgba(255, 166, 0, 0.1) 0%, transparent 45%),
+    #f6f8fc;
+  --axisa-btn-primary-ink: #ffffff;
+  --axisa-btn-sec-bg: rgba(255, 255, 255, 0.85);
+  --axisa-btn-sec-hover: rgba(48, 71, 105, 0.08);
+  --axisa-table-head-bg: #eef3fa;
+  --axisa-table-wrap-bg: #ffffff;
+}
+
+@layer base {
+  html {
+    background-color: var(--axisa-bg);
+    color: var(--axisa-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: var(--axisa-bg);
+    color: var(--axisa-ink);
+    overflow-x: clip;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.028em;
+    color: var(--axisa-ink);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  a,
+  summary,
+  input,
+  select,
+  textarea {
+    outline-color: var(--axisa-amber);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--axisa-amber);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: rgba(255, 166, 0, 0.28);
+    color: var(--axisa-ink);
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  background: var(--axisa-amber);
+  color: var(--axisa-btn-primary-ink);
+  font-weight: 700;
+  font-size: 0.875rem;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* ==========================================================================
+   COORDINATE AXIS & ATMOSPHERIC TEXTURES
+   ========================================================================== */
+
+.axis-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--axisa-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--axisa-grid-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.axis-grid-fine {
+  background-image:
+    linear-gradient(to right, var(--axisa-grid-fine) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--axisa-grid-fine) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Actual AXISA supplied logo: inverted white on dark, original Brand Navy on light! */
+.axisa-logo-light {
+  filter: brightness(0) invert(1);
+  transition: filter 0.25s ease;
+}
+
+html.light .axisa-logo-light {
+  filter: none;
+}
+
+/* Exact-silhouette luminous beam masked to the real supplied PNG logo */
+.axisa-logo-sheen {
+  position: relative;
+  display: inline-block;
+  aspect-ratio: 1436 / 312;
+}
+
+.axisa-logo-sheen-beam,
+.axisa-logo-sheen-beam-quick {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: url("/assets/axisa-logo.png");
+  mask-image: url("/assets/axisa-logo.png");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    transparent 35%,
+    rgba(255, 166, 0, 0.95) 47%,
+    rgba(255, 255, 255, 1) 52%,
+    rgba(93, 172, 239, 0.85) 57%,
+    transparent 69%,
+    transparent 100%
+  );
+  background-size: 260% 100%;
+  background-position: 140% 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .axisa-logo-sheen-beam {
+    animation: axisa-logo-sweep 1.85s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  }
+  .axisa-logo-sheen-beam-quick {
+    animation: axisa-logo-sweep 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.02s both;
+  }
+}
+
+@keyframes axisa-logo-sweep {
+  from {
+    background-position: 140% 0;
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  to {
+    background-position: -60% 0;
+    opacity: 0;
+  }
+}
+
+/* Scrolled Navbar semantic frosted backdrop */
+.axisa-navbar-scrolled {
+  background-color: var(--axisa-nav-scrolled);
+  border-bottom: 1px solid var(--axisa-border-strong);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(20px);
+}
+
+/* ==========================================================================
+   SCROLL PROGRESS INDICATOR
+   ========================================================================== */
+
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 90;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #304769 0%, #5dacef 45%, #ffa600 100%);
+  transform: scaleX(var(--scroll-progress, 0));
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes axisa-scroll-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .scroll-progress-bar {
+      animation: axisa-scroll-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* ==========================================================================
+   PURE LOGO INTRO SEQUENCES (Full Initial Launch + Quick Route Switch)
+   ========================================================================== */
+
+.axisa-intro-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(1.25rem, 3.5vw, 3rem);
+  background: var(--axisa-intro-bg);
+  overflow: hidden;
+}
+
+.axisa-intro-quick {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  display: grid;
+  place-items: center;
+  background: var(--axisa-intro-bg);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .axisa-intro-stage {
+    animation: intro-arrive 0.55s var(--ease-cinematic) both;
+  }
+
+  .axisa-intro-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      transparent 34%,
+      rgba(255, 166, 0, 0.07) 49%,
+      rgba(93, 172, 239, 0.06) 54%,
+      transparent 68%
+    );
+    transform: translateX(-100%);
+    animation: intro-scan 2.2s ease-in-out 0.1s both;
+  }
+
+  .axisa-intro-stage.is-exiting {
+    pointer-events: none;
+    animation: intro-depart 0.58s var(--ease-depart) both;
+  }
+
+  .axisa-intro-logo-wrap {
+    animation: intro-logo-emerge 1.2s var(--ease-cinematic) 0.1s both;
+  }
+
+  .axisa-intro-axis-rule {
+    animation: intro-rule-expand 0.9s var(--ease-cinematic) 0.7s both;
+  }
+
+  .axisa-intro-tagline {
+    animation: intro-tagline-fade 0.85s var(--ease-cinematic) 0.95s both;
+  }
+
+  .axisa-intro-halo {
+    animation: intro-halo-breathe 3.2s ease-in-out infinite alternate;
+  }
+
+  .axisa-intro-reticle {
+    animation: intro-reticle-spin 22s linear infinite;
+  }
+
+  .axisa-intro-progress-line {
+    animation: intro-progress-grow 2.55s linear both;
+  }
+
+  /* Quick route-transition mini logo sequence */
+  .axisa-intro-quick {
+    animation: intro-arrive 0.16s ease-out both;
+  }
+
+  .axisa-intro-quick.is-exiting {
+    animation: intro-depart-quick 0.34s var(--ease-depart) both;
+  }
+
+  .axisa-intro-quick-logo {
+    animation: intro-quick-pop 0.42s var(--ease-cinematic) both;
+  }
+
+  .axisa-intro-quick-bar {
+    animation: intro-progress-grow 0.6s ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .axisa-intro-stage.is-exiting,
+  .axisa-intro-quick.is-exiting {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+}
+
+@keyframes intro-arrive {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes intro-scan {
+  0% { opacity: 0; transform: translateX(-100%); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(100%); }
+}
+
+@keyframes intro-logo-emerge {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(16px);
+    filter: blur(10px);
+  }
+  65% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes intro-quick-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes intro-rule-expand {
+  from { opacity: 0; transform: scaleX(0); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes intro-tagline-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes intro-halo-breathe {
+  from { opacity: 0.4; transform: scale(0.92); }
+  to { opacity: 0.85; transform: scale(1.08); }
+}
+
+@keyframes intro-reticle-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes intro-progress-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes intro-depart {
+  to {
+    opacity: 0;
+    filter: blur(10px);
+    transform: scale(1.04);
+  }
+}
+
+@keyframes intro-depart-quick {
+  to {
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(1.02);
+  }
+}
+
+/* ==========================================================================
+   NATIVE <details> ACCORDION
+   ========================================================================== */
+
+.axisa-accordion details {
+  border-bottom: 1px solid var(--axisa-border);
+}
+
+.axisa-accordion summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.35rem 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.02rem, 1.3vw, 1.18rem);
+  font-weight: 500;
+  color: var(--axisa-ink);
+  transition: color 0.2s ease;
+}
+
+.axisa-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.axisa-accordion summary:hover {
+  color: var(--axisa-amber);
+}
+
+.axisa-accordion .acc-marker {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 166, 0, 0.45);
+  color: var(--axisa-amber);
+  transition: transform 0.28s var(--ease-cinematic), background-color 0.2s ease, color 0.2s ease;
+}
+
+.axisa-accordion details[open] > summary .acc-marker {
+  transform: rotate(45deg);
+  background-color: var(--axisa-amber);
+  color: var(--axisa-btn-primary-ink);
+}
+
+.axisa-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.axisa-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .axisa-accordion details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.32s;
+    transition-timing-function: var(--ease-cinematic);
+    transition-behavior: allow-discrete;
+  }
+}
+
+.axisa-accordion .acc-body {
+  padding: 0 0 1.5rem 2.5rem;
+  color: var(--axisa-ink-2);
+  font-size: 0.96rem;
+  line-height: 1.72;
+  max-width: 68ch;
+}
+
+/* ==========================================================================
+   EDITORIAL BUTTONS & UTILITIES
+   ========================================================================== */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  background: var(--axisa-amber);
+  color: var(--axisa-btn-primary-ink);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: -0.01em;
+  transition: transform 0.25s var(--ease-cinematic), background-color 0.2s ease, box-shadow 0.25s ease;
+}
+
+.btn-primary:hover {
+  background: var(--axisa-amber-bright);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px -8px rgba(217, 119, 6, 0.45);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--axisa-border-strong);
+  background: var(--axisa-btn-sec-bg);
+  color: var(--axisa-ink);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: -0.01em;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.25s var(--ease-cinematic), color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--axisa-amber);
+  background: var(--axisa-btn-sec-hover);
+  transform: translateY(-2px);
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--axisa-amber);
+}
+
+.section-kicker::before {
+  content: "";
+  width: 1.5rem;
+  height: 1px;
+  background: var(--axisa-amber);
+  display: inline-block;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   AXISA PROSE — Adaptive Dark/Light editorial styles for rebuilt pages
+   ========================================================================== */
+
+.axisa-prose {
+  color: var(--axisa-ink-2);
+  font-size: 1rem;
+  line-height: 1.78;
+}
+
+.axisa-prose > *:first-child {
+  margin-top: 0;
+}
+
+.axisa-prose h1,
+.axisa-prose h2,
+.axisa-prose h3,
+.axisa-prose h4 {
+  font-family: var(--font-display);
+  color: var(--axisa-ink);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+  margin-top: 2.25rem;
+  margin-bottom: 0.9rem;
+}
+
+.axisa-prose h1 { font-size: clamp(1.75rem, 3vw, 2.35rem); }
+.axisa-prose h2 {
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--axisa-border);
+}
+.axisa-prose h3 { font-size: 1.2rem; color: var(--axisa-amber); }
+.axisa-prose h4 { font-size: 1.05rem; color: var(--axisa-sky); }
+
+.axisa-prose p { margin-bottom: 1.15rem; }
+.axisa-prose strong, .axisa-prose b { color: var(--axisa-ink); font-weight: 600; }
+.axisa-prose em { color: var(--axisa-ink); font-style: italic; }
+
+.axisa-prose a {
+  color: var(--axisa-sky);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(93, 172, 239, 0.45);
+  transition: color 0.18s ease, text-decoration-color 0.18s ease;
+}
+
+.axisa-prose a:hover {
+  color: var(--axisa-amber);
+  text-decoration-color: var(--axisa-amber);
+}
+
+.axisa-prose ul, .axisa-prose ol { margin: 1rem 0 1.4rem; padding-left: 1.5rem; }
+.axisa-prose ul { list-style: disc; }
+.axisa-prose ol { list-style: decimal; }
+.axisa-prose li { margin-bottom: 0.5rem; }
+.axisa-prose li::marker { color: var(--axisa-amber); }
+
+.axisa-prose blockquote {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--axisa-amber);
+  background: var(--axisa-surface-2);
+  border-radius: 0 0.75rem 0.75rem 0;
+  color: var(--axisa-ink);
+}
+
+.axisa-prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.75rem auto;
+  border-radius: 1rem;
+  border: 1px solid var(--axisa-border);
+  background: #f4f7fb;
+}
+
+.axisa-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.75rem 0;
+  border-radius: 1rem;
+  border: 1px solid var(--axisa-border);
+  background: var(--axisa-table-wrap-bg);
+}
+
+.axisa-prose table {
+  width: 100%;
+  min-width: 540px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.axisa-prose th, .axisa-prose td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--axisa-border);
+  vertical-align: top;
+}
+
+.axisa-prose th {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--axisa-amber);
+  background: var(--axisa-table-head-bg);
+}
+
+.axisa-prose tr:last-child td { border-bottom: 0; }
+
+.axisa-prose details {
+  margin: 0.75rem 0;
+  border: 1px solid var(--axisa-border);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--axisa-surface-2);
+}
+
+.axisa-prose summary { cursor: pointer; color: var(--axisa-ink); font-weight: 600; }
+.axisa-prose hr { border: 0; border-top: 1px solid var(--axisa-border); margin: 2rem 0; }
+
+.axisa-prose pre, .axisa-prose code {
+  font-family: var(--font-mono);
+  background: var(--axisa-surface-2);
+  border-radius: 0.35rem;
+}
+
+.axisa-prose code { padding: 0.15rem 0.4rem; font-size: 0.88em; color: var(--axisa-sky); }
+.axisa-prose pre { padding: 1rem; overflow-x: auto; border: 1px solid var(--axisa-border); }
+
+.axisa-prose mjx-container {
+  color: var(--axisa-ink) !important;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.1em;
+}
+
+.axisa-prose mjx-container[display="true"] {
+  margin: 1.25rem 0 !important;
+  padding: 0.9rem 1.1rem;
+  border-radius: 0.85rem;
+  background: var(--axisa-surface-2);
+  border: 1px solid var(--axisa-border);
+}
+
+/* Native local PDF viewer box (replaces old Drupal pdf.js iframe) */
+.axisa-pdf-box {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  margin: 1.75rem 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--axisa-border-strong);
+  background: var(--axisa-surface-2);
+}
+
+.axisa-pdf-box iframe {
+  display: block;
+  width: 100%;
+  height: min(76vh, 760px);
+  border: 0;
+  background: #ffffff;
+}
+
+.axisa-pdf-bar {
+  margin: 0 !important;
+  padding: 0.75rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-top: 1px solid var(--axisa-border);
+  text-align: right;
+}
+
+/* Interactive Note Reader enhancements (zero content alteration) */
+.axisa-zoomable-img {
+  cursor: zoom-in;
+  transition: transform 0.25s var(--ease-cinematic), box-shadow 0.25s ease;
+}
+
+.axisa-zoomable-img:hover {
+  transform: scale(1.012);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.35);
+}
+
+.axisa-note-card .axisa-prose {
+  font-size: 1em;
+}
+
+.axisa-note-card .axisa-prose h2 {
+  position: relative;
+  padding-left: 0.9rem;
+  border-bottom: 1px solid var(--axisa-border);
+}
+
+.axisa-note-card .axisa-prose h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.22em;
+  bottom: 0.48em;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--axisa-amber);
+}
+
+/* Crisp printable study sheet stylesheet */
+@media print {
+  header,
+  footer,
+  .no-print,
+  .scroll-progress-bar {
+    display: none !important;
+  }
+
+  html,
+  body,
+  .bg-obsidian,
+  .axisa-note-card {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .axisa-prose,
+  .axisa-prose p,
+  .axisa-prose li,
+  .axisa-prose h1,
+  .axisa-prose h2,
+  .axisa-prose h3,
+  .axisa-prose strong {
+    color: #111827 !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .btn-primary, .btn-secondary {
+    border: 1px solid ButtonText;
+  }
+}
